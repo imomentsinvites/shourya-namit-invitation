@@ -53,6 +53,6 @@ export const venueDetails = {
 
 export const rsvpContacts = [
   { name: "Anurag Tiwari", phone: "9811029985" },
+  { name: "Kavish Mishra", phone: "9711354653"  },
   { name: "Shivangi Tiwari Mishra", phone: "9899568180" },
-  { name: "Kavish Mishra", phone: "9711354653" },
 ];
