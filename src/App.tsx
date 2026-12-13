@@ -280,7 +280,7 @@ export default function App() {
           <p>“Meri Maasi Ki Shaadi Mein Jaluul Jaluul Aana!”</p>
           <span className="virat-signoff">– Virat <Heart size={14} fill="currentColor" /></span>
         </div>
-        <img className="virat-image" src={`${import.meta.env.BASE_URL}images/virat.webp`} alt="Virat sitting and inviting you to the wedding" />
+        <img className="virat-image" src={`${import.meta.env.BASE_URL}images/virat.png`} alt="Virat sitting and inviting you to the wedding" />
       </section>
       <footer>MADE WITH LOVE · SHOURYA & NAMIT</footer>
       <a className="top-button" href="#top" aria-label="Back to top">↑</a>
