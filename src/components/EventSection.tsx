@@ -2,6 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { WeddingEvent } from "../data/events";
 
+function renderTimeLine(value: string) {
+  const match = value.match(/(\d{1,2}:\d{2})\s*([AP]M)/i);
+  if (!match || match.index === undefined) return value;
+  const before = value.slice(0, match.index);
+  const after = value.slice(match.index + match[0].length);
+  return (
+    <>
+      {before && <span className="event-time-label">{before}</span>}
+      <span className="event-time-value">
+        <span className="event-time-number">{match[1]}</span>
+        <span className="event-time-period">{match[2]}</span>
+      </span>
+      {after}
+    </>
+  );
+}
+
 export default function EventSection({ event }: { event: WeddingEvent }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
@@ -47,11 +64,8 @@ export default function EventSection({ event }: { event: WeddingEvent }) {
           <h2 id={`${event.id}-title`}>{event.title}</h2>
           <div className="event-divider"><i>✦</i></div>
           <div className="event-details">
-            <p>{event.time}</p>
-            {event.secondaryTime && <p className="event-meal">{event.secondaryTime}</p>}
-          </div>
-          <div className="event-location">
-            <span>{event.location}</span>
+            <p className="event-time-line">{renderTimeLine(event.time)}</p>
+            {event.secondaryTime && <p className="event-meal event-time-line">{renderTimeLine(event.secondaryTime)}</p>}
           </div>
         </div>
       </div>
